@@ -1,0 +1,80 @@
+
+# ==========================================
+# FinBuddy NLP Project - Git Ignore
+# ==========================================
+
+# 1. Python virtual environments
+.venv/
+venv/
+env/
+
+# 2. Python cache and compiled files
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# 3. PyCharm and IDE settings
+.idea/
+.vscode/
+
+# 4. Jupyter Notebook temporary files
+.ipynb_checkpoints/
+
+# 5. Raw and processed datasets
+Code/data/raw/*
+Code/data/processed/*
+
+# Keep the folder structure
+!Code/data/raw/.gitkeep
+!Code/data/processed/.gitkeep
+
+# SMS raw datasets
+!Code/data/raw/Dataset_5971.csv
+!Code/data/raw/train.csv
+!Code/data/raw/val.csv
+!Code/data/raw/test.csv
+
+# SMS processed datasets
+!Code/data/processed/sms_main_clean.csv
+!Code/data/processed/sms_scam_shield_clean.csv
+!Code/data/processed/sms_merged_clean.csv
+!Code/data/processed/sms_train.csv
+!Code/data/processed/sms_validation.csv
+!Code/data/processed/sms_test.csv
+
+# 6. Trained model files and checkpoints
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.h5
+*.keras
+checkpoints/
+
+# 7. Local experiment outputs
+Code/results/figures/*
+Code/results/metrics/*
+
+# Keep results directories on GitHub
+!Code/results/figures/.gitkeep
+!Code/results/metrics/.gitkeep
+
+# 8. Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+credentials.json
+secrets.json
+
+# 9. Operating system files
+.DS_Store
+Thumbs.db
+
+# 10. Logs and temporary files
+*.log
+*.tmp
+*.bak
