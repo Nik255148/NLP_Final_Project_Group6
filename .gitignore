@@ -43,6 +43,18 @@ Code/data/processed/*
 !Code/data/processed/sms_validation.csv
 !Code/data/processed/sms_test.csv
 
+# Email raw datasets (TREC_05 is zipped: GitHub allows max 100 MB per file)
+!Code/data/raw/SpamAssasin.csv
+!Code/data/raw/Nazario.csv
+!Code/data/raw/Nigerian_Fraud.csv
+!Code/data/raw/TREC_05.csv.zip
+
+# Email processed datasets (large files zipped)
+!Code/data/processed/email_multiclass.csv.zip
+!Code/data/processed/email_train.csv.zip
+!Code/data/processed/email_validation.csv
+!Code/data/processed/email_test.csv
+
 # 6. Trained model files and checkpoints
 *.pt
 *.pth
