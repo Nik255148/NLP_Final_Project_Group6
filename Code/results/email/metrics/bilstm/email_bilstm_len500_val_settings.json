@@ -1,0 +1,12 @@
+{
+  "hidden": 128,
+  "dropout": 0.5,
+  "best_epoch": 6,
+  "max_len": 500,
+  "emb_dim": 128,
+  "batch": 64,
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "vocab_size": 50002,
+  "glove": null
+}
