@@ -1,0 +1,10 @@
+numpy
+pandas
+scikit-learn
+joblib
+matplotlib
+torch
+transformers>=5.0
+sentence-transformers>=5.0
+faiss-cpu
+beautifulsoup4
