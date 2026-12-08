@@ -152,13 +152,32 @@ Run the SMS preprocessing scripts in the numerical order shown.
 
 ### Email Preprocessing
 
+The email data come from four collections of the Phishing Email
+Curated Datasets on Zenodo (https://doi.org/10.5281/zenodo.8339691):
+TREC_05 and SpamAssassin (ham, spam), Nazario (phishing) and
+Nigerian_Fraud (financial_scam).
+
+Three files are stored as ZIP archives because of GitHub's 100 MB
+file limit. Unzip them in place before running the scripts:
+
+```text
+Code/data/raw/TREC_05.csv.zip             -> Code/data/raw/TREC_05.csv
+Code/data/processed/email_train.csv.zip   -> Code/data/processed/email_train.csv
+Code/data/processed/email_multiclass.csv.zip -> Code/data/processed/email_multiclass.csv
+```
+
+The processed splits are already included, so this step can be
+skipped unless you want to rebuild them.
+
 | Script | Description |
 |---|---|
-| 03_prepare_email.py | Prepares email data. |
-| 04_split_email.py | Creates email dataset splits. |
-| 05_validate_datasets.py | Performs dataset validation. |
-| 06_clean_split_email.py | Cleans email data splits. |
-| 07_augment_email_train.py | Augments email training data. |
+| 03_prepare_email.py | Merges the four email collections into one file (`email_multiclass.csv`). |
+| 06_clean_split_email.py | Keeps subject + body, replaces URLs, emails, numbers and years with `<URL>`, `<EMAIL>`, `<NUM>`, `<YEAR>`, removes duplicates and conflicting labels, and creates the stratified 80/10/10 split (seed 42). |
+| 07_augment_email_train.py | Benign-text augmentation: copies 30% of the spam, phishing and financial-scam training emails with 20-60 words of normal email text added (`email_train_aug.csv`). |
+| 05_validate_datasets.py | Read-only quality checks of the cleaned datasets. |
+
+Run order: `03_prepare_email.py` -> `06_clean_split_email.py` ->
+`07_augment_email_train.py` (optional: `05_validate_datasets.py`).
 
 ## Classification Models
 
@@ -178,11 +197,37 @@ Use `--train` when training the BERT model.
 
 Location: `Code/src/models/Emails/`
 
-The email classification component uses NLP models to identify
-suspicious email communications.
+Four classes: ham, spam, phishing, financial_scam. Every
+script tunes on the validation split; add `--final` to evaluate
+once on the test split.
 
-The workflow includes email preprocessing, feature
-representation, model training, evaluation, and inference.
+| Script | Description |
+|---|---|
+| eval_utils.py | Shared metrics, confusion matrices and result files. |
+| 02_email_tfidf_lr.py | TF-IDF + Logistic Regression baseline (`--augmented` trains on the benign-text augmented data). |
+| email_bilstm.py | BiLSTM with mean + max pooling. |
+| email_bilstm_glove.py | BiLSTM initialised with GloVe vectors (`--glove <path to glove.6B.100d.txt>`, `--augmented`, `--cross-source`). |
+| 03_email_bert.py | Fine-tuned DistilBERT. |
+| 05_email_bert_augmented.py | DistilBERT trained with typo/leetspeak noise augmentation (used in the app). |
+| 04_email_robustness.py | Noise robustness test: DistilBERT vs TF-IDF under typos, leetspeak, synonyms, character splits and raw URLs. |
+| email_robustness_2.py | Robustness of TF-IDF and the BiLSTMs, including the benign-text prefix attack. |
+| predict.py | Inference API used by the app and the explainability scripts. |
+
+Example run order (from the repository root):
+
+```bash
+python Code/src/models/Emails/02_email_tfidf_lr.py
+python Code/src/models/Emails/email_bilstm.py
+python Code/src/models/Emails/email_bilstm_glove.py --glove Code/data/raw/glove/glove.6B.100d.txt
+python Code/src/models/Emails/03_email_bert.py
+python Code/src/models/Emails/05_email_bert_augmented.py
+python Code/src/models/Emails/04_email_robustness.py
+python Code/src/models/Emails/email_robustness_2.py
+```
+
+GloVe vectors can be downloaded with
+`Code/src/models/Message/03_download_glove.py`.
+Results are written to `Code/results/email/`.
 
 ## Explainable AI
 
@@ -251,8 +296,45 @@ Code/models/message/
 
 Pretrained SMS models support inference without retraining.
 
-The email and RAG components require their corresponding
-model artifacts and configuration.
+### Email Model Weights
+
+The TF-IDF and BiLSTM email models are included in the repository
+(`Code/models/`). The two DistilBERT models are too large for GitHub:
+
+[Download Email Model Weights](https://drive.google.com/drive/folders/1tOSraD4XNiCEIrx7rk3PB5EPvDI38qhD?usp=drive_link)
+
+Download the `email_bert` and `email_bert_aug` folders and place
+them as follows:
+
+```text
+Code/models/
+├── email_tfidf_logreg.joblib        (in repository)
+├── email_tfidf_logreg_aug.joblib    (in repository)
+├── email_bilstm.pt                  (in repository)
+├── email_bilstm_glove.pt            (in repository)
+├── email_bilstm_glove_aug.pt        (in repository)
+├── email_bert/
+│   ├── config.json
+│   ├── finbuddy_config.json
+│   ├── model.safetensors
+│   ├── tokenizer.json
+│   └── tokenizer_config.json
+└── email_bert_aug/
+    └── (same files as email_bert/)
+```
+
+### RAG Assistant
+
+Install the extra libraries before opening FinBuddyChat:
+
+```bash
+python -m pip install -r Code/src/rag/requirements_rag.txt
+```
+
+The knowledge base is included in `Code/src/rag/data/`. On first
+use the assistant downloads its local models from Hugging Face
+(Qwen2.5-1.5B-Instruct, bge-small-en-v1.5 and an NLI cross-encoder),
+which takes a few minutes.
 
 ## Evaluation and Experimental Results
 
