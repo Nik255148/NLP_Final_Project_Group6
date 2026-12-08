@@ -1,0 +1,8 @@
+{
+  "model": "email_tfidf_lr_TEST_cross_source",
+  "accuracy": 0.6768707482993197,
+  "macro_f1": 0.672225416906268,
+  "weighted_f1": 0.6888158861671672,
+  "macro_pr_auc": 0.9416152650686692,
+  "n_test": 588
+}
