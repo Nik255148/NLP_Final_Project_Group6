@@ -1,0 +1,2 @@
+model,best_epoch,accuracy,macro_f1,weighted_f1,validation_loss
+BiLSTM + Attention,11,0.9270670826833073,0.8269685261692935,0.9262416747025096,0.54733771457687

@@ -1,0 +1,2 @@
+model,accuracy,macro_f1,weighted_f1,false_safe_count,false_safe_rate,false_alarm_count
+BERT,0.9625585023400937,0.8815288344842391,0.9625059347127176,46,0.03420074349442379,15

@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "augmentation_fraction": 0.5,
+  "training_fraction": 1.0,
+  "epochs": 4,
+  "training_noise": [
+    "typos_10",
+    "typos_20",
+    "leetspeak",
+    "both"
+  ],
+  "actual_rows": 28702
+}

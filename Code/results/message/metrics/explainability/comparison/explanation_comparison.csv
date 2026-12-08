@@ -1,0 +1,17 @@
+sample_id,true_label,predicted_label,lime_top,shap_top,common_features,overlap_count,jaccard,sign_agreement,lime_seconds,shap_seconds,lime_local_r2,shap_residual
+183,ham,ham,unlimited | any | to | go | once,and | unlimited | to | once | i,once | to | unlimited,3,0.42857142857142855,1.0,0.7316293310000219,0.3672804509999423,0.1929936939723068,0.0
+335,ham,ham,march | genesis | 27 | bill | nz,l | ur | march | your | 27,27 | march,2,0.25,1.0,0.9609691499999826,0.5578768099999252,0.3466634210748773,0.0
+1553,ham,phishing,secure | your | account | google | changed,change | secure | it | google | t,google | secure,2,0.25,1.0,0.8025371900000664,0.3060671760001696,0.4943059247402511,2.464184944983572e-08
+2046,ham,scam,card | lost | call | citi | 7,card | lost | ci | 7 | number,7 | card | lost,3,0.42857142857142855,1.0,0.5408629060000294,0.1403728889999911,0.521683550463207,-2.790329745039344e-08
+2031,spam,spam,86688 | quiz | 150p | msg | cash,8 | 86 | 6 | only | g,,0,0.0,,1.073778546999847,0.6430589379999674,0.5760129479093894,1.0244548320770264e-08
+856,spam,spam,ringtone | 81618 | stop | week | 08718727870,tone | ring | 18 | 08 | 6,,0,0.0,,1.1238855250001052,0.779189444999929,0.5437025586483795,1.0244548320770264e-08
+816,spam,scam,link | fone | click | for | downloads,for | hot | link | click | our,click | for | link,3,0.42857142857142855,1.0,1.1714282919999732,1.3581293920001372,0.4214126747857973,-2.790329745039344e-08
+1408,spam,phishing,08000938767 | mobilesdirect | or2stoptxt | call | now,00 | 0 | 08 | 38 | ire,,0,0.0,,1.3909499460000916,1.5840469360000498,0.7158878295116702,2.464184944983572e-08
+127,phishing,phishing,09061744553 | congrats | yours | call | now,09 | 0 | 17 | 44 | 55,,0,0.0,,1.7281371159999708,1.916099977000158,0.8663500436293916,2.4641849227791116e-08
+350,phishing,phishing,09061743806 | award | 4 | 5000 | box326,6 | 09 | land | 80 | 0,,0,0.0,,1.4119573909999872,1.6482028360001095,0.8108157182401885,2.4641849338813412e-08
+157,phishing,spam,9986686555 | 991697439 | world | it | shoot,86 | 43 | 9 | 55 | 7,,0,0.0,,1.4383594379999067,1.7244914219998009,0.5403160964091411,1.0244548320770264e-08
+352,phishing,scam,suspended | now | pay | restore | is,suspended | is | email | now | pay,is | now | pay | suspended,4,0.6666666666666666,1.0,0.7325190270000803,0.2701689410000654,0.0373720362950477,-2.790329745039344e-08
+1385,scam,scam,below | to | information | please | payment,payment | please | awaiting | and | to,payment | please | to,3,0.42857142857142855,1.0,1.478254117000006,1.4390663799999857,0.0305344367131316,-2.790329756141574e-08
+472,scam,scam,package | fees | receive | delivered | service,fees | your | service | is | this,fees | service,2,0.25,1.0,0.9279115809999894,0.4855795680000483,0.1269405322171155,-2.790329745039344e-08
+26,scam,phishing,the | bank | cvv | read | can,the | bank | balance | card | hi,bank | the,2,0.25,1.0,1.08366434200002,0.7636982490000719,0.221479365470832,2.464184944983572e-08
+332,scam,ham,pro | for | ipad | number | cid,for | number | cid | pro | ipad,cid | for | ipad | number | pro,5,1.0,0.8,0.4090487519999897,0.0522276280000824,0.2829572215500713,0.0

@@ -1,0 +1,5 @@
+label,original,selected,accepted,rejected
+ham,9754,4877,3555,1322
+phishing,587,294,254,40
+scam,9823,4912,4226,686
+spam,348,174,155,19

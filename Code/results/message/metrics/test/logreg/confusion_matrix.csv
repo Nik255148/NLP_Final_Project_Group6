@@ -1,0 +1,5 @@
+actual,ham,spam,phishing,scam
+ham,1157,0,0,62
+spam,5,32,5,1
+phishing,1,5,48,20
+scam,84,6,19,1119

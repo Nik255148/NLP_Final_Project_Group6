@@ -1,0 +1,17 @@
+sample_id,true_label,predicted_label,correct
+183,ham,ham,True
+335,ham,ham,True
+1553,ham,phishing,False
+2046,ham,scam,False
+2031,spam,spam,True
+856,spam,spam,True
+816,spam,scam,False
+1408,spam,phishing,False
+127,phishing,phishing,True
+350,phishing,phishing,True
+157,phishing,spam,False
+352,phishing,scam,False
+1385,scam,scam,True
+472,scam,scam,True
+26,scam,phishing,False
+332,scam,ham,False

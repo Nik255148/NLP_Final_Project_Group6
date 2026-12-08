@@ -1,0 +1,2 @@
+model,best_epoch,accuracy,macro_f1,weighted_f1,validation_loss
+BiLSTM + GloVe + Attention,4,0.9356474258970359,0.8237304728356791,0.9346675585643045,0.33751326557626593
