@@ -1,0 +1,2 @@
+model,accuracy,macro_f1,weighted_f1,false_safe_count,false_safe_rate,false_alarm_count
+TF-IDF + Logistic Regression,0.9188767550702028,0.8152674166978937,0.9186791379412549,90,0.06691449814126393,62

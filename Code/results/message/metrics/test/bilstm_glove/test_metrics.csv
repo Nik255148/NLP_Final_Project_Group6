@@ -1,0 +1,2 @@
+model,accuracy,macro_f1,weighted_f1,false_safe_count,false_safe_rate,false_alarm_count
+BiLSTM + GloVe + Attention,0.9251170046801872,0.81726442272845,0.9251466501738668,61,0.04535315985130112,79

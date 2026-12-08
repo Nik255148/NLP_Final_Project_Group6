@@ -1,0 +1,2 @@
+model,best_c,accuracy,macro_f1,weighted_f1
+TF-IDF + Logistic Regression,20.0,0.9270670826833073,0.8137821787571384,0.9260633279682672

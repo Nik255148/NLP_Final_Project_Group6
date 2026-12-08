@@ -1,0 +1,22 @@
+{
+  "seed": 42,
+  "split": "test",
+  "scenarios": [
+    "clean",
+    "typos_10",
+    "typos_20",
+    "leetspeak",
+    "synonyms",
+    "spacing",
+    "url_mask",
+    "combined"
+  ],
+  "models": [
+    "TF-IDF + Logistic Regression",
+    "BiLSTM + Attention",
+    "BiLSTM + GloVe + Attention",
+    "BERT"
+  ],
+  "typo_rates": "per eligible word",
+  "max_length": 128
+}
