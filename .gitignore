@@ -95,3 +95,10 @@ Thumbs.db
 *.log
 *.tmp
 *.bak
+
+# Local model weights (shared via Google Drive)
+Code/models/Message/
+Code/models/message/
+Code/models/email_bert/
+Code/models/email_bert_aug/
+Code/models/email_bert_smoke/
