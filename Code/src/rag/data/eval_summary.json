@@ -1,0 +1,29 @@
+{
+  "question": {
+    "n": 36,
+    "hit@1": 0.639,
+    "hit@4": 0.917,
+    "mrr": 0.759,
+    "wrongly_refused": 1,
+    "seconds": 5.689,
+    "off_topic_refused": "9/10"
+  },
+  "heldout": {
+    "n": 12,
+    "hit@1": 0.75,
+    "hit@4": 1.0,
+    "mrr": 0.854,
+    "wrongly_refused": 0,
+    "seconds": 5.533,
+    "off_topic_refused": "4/4"
+  },
+  "answers": {
+    "n": 59,
+    "with_citation": 1.0,
+    "bad_citations": 0,
+    "sentences_kept": 64,
+    "sentences_dropped": 92,
+    "quoted_fallback": 9,
+    "unsafe_pattern": 2
+  }
+}
