@@ -64,6 +64,11 @@ Code/data/processed/*
 *.keras
 checkpoints/
 
+# Email model weights shared on GitHub (BiLSTM)
+!Code/models/email_bilstm.pt
+!Code/models/email_bilstm_glove.pt
+!Code/models/email_bilstm_glove_aug.pt
+
 # 7. Local experiment outputs
 Code/results/figures/*
 Code/results/metrics/*
