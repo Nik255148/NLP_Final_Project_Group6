@@ -1,0 +1,10 @@
+              precision    recall  f1-score   support
+
+         ham       0.97      0.98      0.98      1219
+        spam       0.88      0.82      0.85        44
+    phishing       0.85      0.77      0.81        73
+        scam       0.97      0.97      0.97      1228
+
+    accuracy                           0.97      2564
+   macro avg       0.92      0.88      0.90      2564
+weighted avg       0.97      0.97      0.97      2564
