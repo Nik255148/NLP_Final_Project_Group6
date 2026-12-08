@@ -1,0 +1,8 @@
+{
+  "model": "email_bert_aug_TEST",
+  "accuracy": 0.9755228505034856,
+  "macro_f1": 0.9492895868101581,
+  "weighted_f1": 0.9757641208877752,
+  "macro_pr_auc": 0.9624362441730655,
+  "n_test": 6455
+}
