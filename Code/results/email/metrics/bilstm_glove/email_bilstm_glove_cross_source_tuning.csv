@@ -1,0 +1,2 @@
+hidden,dropout,best_epoch,val_macro_f1,minutes
+128,0.3,5,0.9887687690498395,1.2

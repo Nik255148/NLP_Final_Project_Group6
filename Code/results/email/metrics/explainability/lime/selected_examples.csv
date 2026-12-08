@@ -1,0 +1,17 @@
+sample_id,true_label,predicted_label,confidence,correct,source_dataset
+3593,ham,ham,0.9999484,True,TREC_05
+5504,ham,ham,0.9999455,True,TREC_05
+2624,ham,spam,0.9585172,False,TREC_05
+4770,ham,phishing,0.98919815,False,TREC_05
+6320,spam,spam,0.9998235,True,TREC_05
+4188,spam,spam,0.99983954,True,TREC_05
+2342,spam,phishing,0.9990683,False,TREC_05
+3342,spam,ham,0.513445,False,TREC_05
+6144,phishing,phishing,0.99976474,True,Nazario
+891,phishing,phishing,0.9996604,True,Nazario
+5246,phishing,ham,0.99992204,False,Nazario
+2797,phishing,spam,0.9977143,False,Nazario
+2355,financial_scam,financial_scam,0.9952884,True,Nigerian_Fraud
+2747,financial_scam,financial_scam,0.9955908,True,Nigerian_Fraud
+2050,financial_scam,spam,0.9998374,False,Nigerian_Fraud
+1189,financial_scam,spam,0.99907035,False,Nigerian_Fraud

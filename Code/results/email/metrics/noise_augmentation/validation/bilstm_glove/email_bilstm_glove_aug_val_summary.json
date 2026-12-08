@@ -1,0 +1,8 @@
+{
+  "model": "email_bilstm_glove_aug_val",
+  "accuracy": 0.9677719243879764,
+  "macro_f1": 0.9392779013660585,
+  "weighted_f1": 0.9683346431405864,
+  "macro_pr_auc": 0.9647007753465876,
+  "n_test": 6454
+}
